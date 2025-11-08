@@ -1,0 +1,24 @@
+--- a/src/command.ts
++++ b/src/command.ts
+@@ -14,6 +14,7 @@ import {
+   Box,
+   type Delay,
+   type DelayIterator,
++  getDefaultStdioKind,
+   delayToIterator,
+   delayToMs,
+   formatMillis,
+@@ -137,11 +138,11 @@ export class CommandBuilder implements PromiseLike<CommandResult> {
+     command: undefined,
+     combinedStdoutStderr: false,
+     stdin: "inherit",
+     stdout: {
+-      kind: "inherit",
++      kind: getDefaultStdioKind(),
+     },
+     stderr: {
+-      kind: "inherit",
++      kind: getDefaultStdioKind(),
+     },
+     noThrow: false,
+     env: {},
